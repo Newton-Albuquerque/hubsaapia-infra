@@ -1,0 +1,15 @@
+steps:
+  - id: 'tf-init'
+    name: 'hashicorp/terraform:latest'
+    entrypoint: 'sh'
+    args: ['-c', 'cd terraform/dev && terraform init']
+
+  - id: 'tf-plan'
+    name: 'hashicorp/terraform:latest'
+    entrypoint: 'sh'
+    args: ['-c', 'cd terraform/dev && terraform plan']
+
+  - id: 'tf-apply'
+    name: 'hashicorp/terraform:latest'
+    entrypoint: 'sh'
+    args: ['-c', 'cd terraform/dev && terraform apply -auto-approve']
