@@ -13,22 +13,5 @@ steps:
     name: 'hashicorp/terraform:latest'
     entrypoint: 'sh'
     args: ['-c', 'cd terraform/dev && terraform apply -auto-approve']
-    steps:
-  - id: 'tf-init'
-    name: 'hashicorp/terraform:latest'
-    entrypoint: 'sh'
-    args: ['-c', 'cd terraform/dev && terraform init']
-
-  - id: 'tf-plan'
-    name: 'hashicorp/terraform:latest'
-    entrypoint: 'sh'
-    args: ['-c', 'cd terraform/dev && terraform plan']
-
-  - id: 'tf-apply'
-    name: 'hashicorp/terraform:latest'
-    entrypoint: 'sh'
-    args: ['-c', 'cd terraform/dev && terraform apply -auto-approve']
-
-# Fix para o erro de logs com Service Account customizada
 options:
   logging: CLOUD_LOGGING_ONLY
