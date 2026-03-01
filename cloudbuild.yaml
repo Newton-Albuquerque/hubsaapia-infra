@@ -7,11 +7,11 @@ steps:
   - id: 'tf-plan'
     name: 'hashicorp/terraform:latest'
     entrypoint: 'sh'
-    args: ['-c', 'cd terraform/dev && terraform plan']
+    args: ['-c', 'cd terraform/dev && terraform plan -var="project_id=$PROJECT_ID"']
 
   - id: 'tf-apply'
     name: 'hashicorp/terraform:latest'
     entrypoint: 'sh'
-    args: ['-c', 'cd terraform/dev && terraform apply -auto-approve']
+    args: ['-c', 'cd terraform/dev && terraform apply -auto-approve -var="project_id=$PROJECT_ID"']
 options:
   logging: CLOUD_LOGGING_ONLY
